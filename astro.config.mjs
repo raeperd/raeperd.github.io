@@ -7,6 +7,9 @@ export default defineConfig({
   site: "https://raeperd.github.io",
   integrations: [mdx(), sitemap()],
   prefetch: true,
+  build: {
+    inlineStylesheets: "always",
+  },
   vite: {
     plugins: [tailwindcss()],
   },
