@@ -73,10 +73,6 @@ article {
   }
 }
 
-html #back-to-top {
-  @apply opacity-0 pointer-events-none;
-}
-
-html.scrolled #back-to-top {
-  @apply opacity-100 pointer-events-auto;
+html:not(.scrolled) #back-to-top {
+  @apply invisible;
 }
