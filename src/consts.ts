@@ -9,8 +9,9 @@ export const SITE: Site = {
 };
 
 export const HOME: Metadata = {
-  TITLE: "Home",
-  DESCRIPTION: "Welcome to my personal website!",
+  TITLE: "Raecheol Park, Backend Engineer",
+  DESCRIPTION:
+    "Raecheol Park is a backend engineer who works in Go and specializes in search services.",
 };
 
 export const BLOG: Metadata = {
