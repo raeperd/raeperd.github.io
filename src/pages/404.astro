@@ -1,0 +1,26 @@
+---
+import PageLayout from "@layouts/PageLayout.astro";
+import Container from "@components/Container.astro";
+import Link from "@components/Link.astro";
+---
+
+<PageLayout
+  title="Page not found"
+  description="This page does not exist or has been removed."
+>
+  <Container>
+    <div class="space-y-10">
+      <h1 class="animate font-semibold text-black dark:text-white">
+        Page not found
+      </h1>
+      <div class="animate space-y-4">
+        <p>This page does not exist or has been removed.</p>
+        <ul class="flex gap-3">
+          <li><Link href="/">Home</Link></li>
+          <li><Link href="/blog/">Blog</Link></li>
+          <li><Link href="/projects/">Projects</Link></li>
+        </ul>
+      </div>
+    </div>
+  </Container>
+</PageLayout>
