@@ -13,6 +13,9 @@ export default defineConfig({
     },
   },
   image: { layout: "constrained" },
+  build: {
+    inlineStylesheets: "always",
+  },
   vite: {
     plugins: [tailwindcss()],
   },
