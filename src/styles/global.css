@@ -4,8 +4,47 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Lora", ui-serif, Georgia, serif;
+  --font-sans: "Inter", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Lora", "Lora Fallback", ui-serif, Georgia, serif;
+}
+
+/* System fonts scaled to the average glyph width and line metrics of the web
+   fonts, so text does not reflow when the web fonts arrive. */
+@font-face {
+  font-family: "Inter Fallback";
+  font-weight: 400;
+  src: local("Arial"), local("Roboto"); /* Roboto: Android, same metrics */
+  size-adjust: 107.04%;
+  ascent-override: 90.5%;
+  descent-override: 22.53%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inter Fallback";
+  font-weight: 600;
+  src: local("Arial Bold");
+  size-adjust: 101.47%;
+  ascent-override: 95.47%;
+  descent-override: 23.77%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Lora Fallback";
+  font-weight: 400;
+  src: local("Georgia");
+  size-adjust: 105.48%;
+  ascent-override: 95.37%;
+  descent-override: 25.98%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Lora Fallback";
+  font-weight: 600;
+  src: local("Georgia Bold");
+  size-adjust: 92.46%;
+  ascent-override: 108.81%;
+  descent-override: 29.64%;
+  line-gap-override: 0%;
 }
 
 html {
