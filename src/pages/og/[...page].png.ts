@@ -10,7 +10,7 @@ export async function getStaticPaths() {
   const entries = [
     ...(await getCollection("blog")),
     ...(await getCollection("projects")),
-  ].filter((entry) => !entry.data.draft);
+  ];
 
   return [
     { page: "index", title: HOME.TITLE, description: HOME.DESCRIPTION },
