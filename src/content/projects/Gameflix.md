@@ -71,7 +71,7 @@ $ curl --location --request GET 'http://localhost:8080'
 
 ### Diagrams
 
-- You can open full diagram file in [gameflix.drawio](./doc/gameflix.drawio) using draw.io
+- You can open full diagram file in [gameflix.drawio](https://github.com/OPGG-HACKTHON/gameflix/blob/main/doc/gameflix.drawio) using draw.io
 
 #### Domain - User
 
