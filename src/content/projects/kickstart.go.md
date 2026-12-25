@@ -2,7 +2,6 @@
 title: kickstart.go
 description: Minimalistic http server template in go
 date: Oct 18 2024
-demoURL: https://raeperd.dev/go2024
 repoURL: https://github.com/raeperd/kickstart.go
 ---
 Minimalistic http server template in go that is:
@@ -14,10 +13,11 @@ Minimalistic http server template in go that is:
 
 Inspired by [Mat Ryer](https://grafana.com/blog/2024/02/09/how-i-write-http-services-in-go-after-13-years) & [earthboundkid](https://blog.carlana.net/post/2023/golang-git-hash-how-to/) and even [kickstart.nvim](https://github.com/nvim-lua/kickstart.nvim)
 
+Presented at GopherCon Korea 2024: [slides](https://raeperd.dev/go2024) (in English) and [video](https://www.youtube.com/live/DEZsPOSzNM0?si=ioPPAAb5JnOnpAoc&t=5113) (in Korean)
+
 ## Features
 - Graceful shutdown: Handles `SIGINT` and `SIGTERM` signals to shutdown gracefully.
 - Health endpoint: Returns the server's health status including version and revision.
-- OpenAPI endpoint: Serves an OpenAPI specification.
 - Debug information: Provides various debug metrics including pprof and expvars.
 - Access logging: Logs request details including latency, method, path, status, and bytes written.
 - Panic recovery: Catch and log panics in HTTP handlers gracefully.
@@ -28,11 +28,10 @@ Inspired by [Mat Ryer](https://grafana.com/blog/2024/02/09/how-i-write-http-serv
 - Or fork the repository and make changes to suit your needs.
 
 ### Requirements
-Go 1.22 or later
+Go 1.26 or later
 
 ### Suggested Dependencies
 - [golangci-lint](https://golangci-lint.run/) 
-- [air](https://github.com/air-verse/air)
 
 ### Build and run the server
 ```sh
@@ -43,7 +42,6 @@ $ make run
 
 ## Endpoints
 - GET /health: Returns the health of the service, including version, revision, and modification status.
-- GET /openapi.yaml: Returns the OpenAPI specification of the service.
 - GET /debug/pprof: Returns the pprof debug information.
 - GET /debug/vars: Returns the expvars debug information.
 
@@ -52,7 +50,7 @@ $ make run
 ### How to start a new project
 - Use this template to create a new repository
 - Or fork the repository and make changes to suit your needs.
-- Find and replace all strings `raeperd/kickstart.go` with your repository/image name
+- Find and replace all strings `raeperd/kickstart.go`, then `raeperd/kickstart`, with your repository/image name
 
 ### How to remove all comments from the code
 ```sh

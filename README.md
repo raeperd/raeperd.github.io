@@ -1,63 +1,24 @@
-![Astro Nano](_astro_nano.png)
+# raeperd.github.io
 
-Astro Nano is a static, minimalist, lightweight, lightning fast portfolio and blog theme.
+Source of [raeperd.github.io](https://raeperd.github.io/), a personal site built with [Astro](https://astro.build/) and Tailwind CSS.
+Based on the [Astro Nano](https://github.com/markhorn-dev/astro-nano) theme (MIT).
 
-Built with Astro, Tailwind and Typescript, an no frameworks.
+## Content
 
-It was designed as an even more minimal theme than my popular theme [Astro Sphere](https://github.com/markhorn-dev/astro-sphere)
+Content is Markdown under `src/content`. The frontmatter fields are defined in `src/content.config.ts`.
 
-## 🚀 Deploy your own
+- `blog/`: posts, one page each
+- `projects/`: projects, one page each
+- `work/`: work experience, all shown on `/work`
 
-[![Deploy with Vercel](_deploy_vercel.svg)](https://vercel.com/new/clone?repository-url=https://github.com/markhorn-dev/astro-nano)  [![Deploy with Netlify](_deploy_netlify.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/markhorn-dev/astro-nano)
+## Commands
 
-## 📋 Features
+| Command            | Action                                     |
+| :----------------- | :----------------------------------------- |
+| `pnpm install`     | Install dependencies                       |
+| `pnpm run dev`     | Start the dev server at `localhost:4321`   |
+| `pnpm run build`   | Type-check and build the site to `./dist/` |
+| `pnpm run preview` | Preview the build locally                  |
+| `pnpm run lint`    | Run ESLint                                 |
 
-- ✅ 100/100 Lighthouse performance
-- ✅ Responsive
-- ✅ Accessible
-- ✅ SEO-friendly
-- ✅ Typesafe
-- ✅ Minimal style
-- ✅ Light/Dark Theme
-- ✅ Animated UI
-- ✅ Tailwind styling
-- ✅ Auto generated sitemap
-- ✅ Auto generated RSS Feed
-- ✅ Markdown support
-- ✅ MDX Support (components in your markdown)
-
-## 💯 Lighthouse score
-![Astro Nano Lighthouse Score](_lighthouse.png)
-
-## 🕊️ Lightweight
-No frameworks or added bulk
-
-## ⚡︎ Fast
-Rendered in ~40ms on localhost
-
-## 📄 Configuration
-
-The blog posts on the demo serve as the documentation and configuration.
-
-## 💻 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-This repo uses **pnpm** (`pnpm-lock.yaml`, `packageManager` in `package.json`).
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`            | Installs dependencies                            |
-| `pnpm run dev`            | Starts local dev server at `localhost:4321`      |
-| `pnpm run dev:network`    | Starts local dev server on local network         |
-| `pnpm run build`          | Build your production site to `./dist/`          |
-| `pnpm run preview`        | Preview your build locally, before deploying     |
-| `pnpm run preview:network`| Preview build on local network                   |
-| `pnpm run astro ...`      | Run CLI commands like `astro add`, `astro check` |
-| `pnpm run astro -- --help`| Get help using the Astro CLI                     |
-| `pnpm run lint`           | Run ESLint                                       |
-| `pnpm run lint:fix`       | Auto-fix ESLint issues                           |
-
-## 🏛️ License
-
-MIT
+A push to `main` deploys to GitHub Pages through `.github/workflows/deploy.yaml`.

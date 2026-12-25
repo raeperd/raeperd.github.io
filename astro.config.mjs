@@ -7,6 +7,11 @@ export default defineConfig({
   site: "https://raeperd.github.io",
   integrations: [mdx(), sitemap()],
   prefetch: true,
+  markdown: {
+    shikiConfig: {
+      themes: { light: "github-light-default", dark: "github-dark-default" },
+    },
+  },
   vite: {
     plugins: [tailwindcss()],
   },
