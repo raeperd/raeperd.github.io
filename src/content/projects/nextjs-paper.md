@@ -16,9 +16,9 @@ Check out demo in [github page](https://raeperd.github.io/nextjs-paper/)
 
 ## Overview
 
-![](nextjs-paper-light-desktop.png)
-![](nextjs-paper-desktop-dark.png)
-![](nextjs-paper-mobile.png)
+![nextjs-paper post list on desktop in light mode](nextjs-paper-light-desktop.png)
+![nextjs-paper post list on desktop in dark mode](nextjs-paper-desktop-dark.png)
+![nextjs-paper post list on mobile in light and dark mode](nextjs-paper-mobile.png)
 
 ## Feature
 - GFM supports with tables using [remarkjs/remark-gfm](https://github.com/remarkjs/remark-gfm)

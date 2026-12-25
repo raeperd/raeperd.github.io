@@ -12,9 +12,9 @@ The live service is no longer running. The source code, container image, and API
 
 ## Description
 
-![](Gameflix-main.png)
+![Gameflix library page showing twelve game covers in a grid](Gameflix-main.png)
 
-![](Gameflix-detail.png)
+![Gameflix detail page for The Witcher 3 with its release date, genre, platforms, and a button to add it to the library](Gameflix-detail.png)
 
 ### Key Features
 
@@ -76,17 +76,17 @@ $ curl --location --request GET 'http://localhost:8080/actuator/health'
 
 #### Domain - User
 
-![](Gameflix-domain-user.png)
+![Class diagram of the user domain: UserStoreService uses UserGameService, both use User, and all three depend on types in the game domain](Gameflix-domain-user.png)
 
 - User is Google OpenID Connected User
 
 #### Domain - Game
 
-![](Gameflix-domain-game.png)
+![Class diagram of the game domain: IGDBGameRepository implements GameRepository, and the Blizzard, Epic Games, and Steam services extend GameStoreService](Gameflix-domain-game.png)
 
 ### Infrastructure - IGDB
 
-![](Gameflix-infra-igdb.png)
+![Class diagram of the IGDB integration: IGDBGameRepository implements GameRepository and calls IGDBClient, which IGDBWebClient implements](Gameflix-infra-igdb.png)
 
 ## What can be done more
 
