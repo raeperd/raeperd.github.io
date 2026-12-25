@@ -15,7 +15,7 @@ The way we perceive numbers is closely related to direction. To us, the increasi
 - Y is bigger than X
 - X is smaller than Y
 
-The two sentences above have the same meaning, but the first sentence reads more naturally to us. When we read a sentence that says Y is greater than X, we have to think implicitly by reversing our natural order of magnitude.
+The two sentences above have the same meaning, but the second sentence reads more naturally to us. When we read a sentence that says Y is greater than X, we have to think implicitly by reversing our natural order of magnitude.
 
 ```kotlin
 fun fibonacci(n: Int): Int {
@@ -56,7 +56,7 @@ fun fibonacci(n: Int): Int {
    if (n < 0) {
       throw IllegalArgumentException()
    }
-   if (0 < n && n < 3) {
+   if (0 <= n && n < 3) {
       return n
    }
    return fibonacci(n - 2) + fibonacci(n - 1)
@@ -68,10 +68,10 @@ The variable n means a larger value as it goes down the function, and it is also
 ## Vertical increasing direction
 ```kotlin
 fun grade(score: Int): Char {
-	if (90 < score) {
+	if (90 <= score) {
 		return 'A'
 	}
-	if (80 < scroll) {
+	if (80 <= score) {
 		return 'B'
 	}
 	return 'C'
