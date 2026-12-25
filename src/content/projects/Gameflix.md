@@ -27,7 +27,7 @@ The live service is no longer running. The source code, container image, and API
 
 - [API Documents - Swagger UI](https://opgg-hackthon.github.io/gameflix/)
 - [Frontend Application - Github](https://github.com/OPGG-HACKTHON/gameflix-frontend)
-    - [Frontend Stroybook](https://opgg-hackthon.github.io/gameflix-frontend/)
+    - [Frontend Storybook](https://opgg-hackthon.github.io/gameflix-frontend/)
 
 ## Getting Started
 
@@ -62,7 +62,7 @@ $ curl --location --request GET 'http://localhost:8080/actuator/health'
 
 ## Overview
 
-### Design Principal
+### Design Principles
 
 - Always test every package, class in codes
     - This is validated by jacoco-gradle-plugin

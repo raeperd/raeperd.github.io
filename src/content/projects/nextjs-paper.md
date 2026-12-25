@@ -21,8 +21,8 @@ Check out demo in [github page](https://raeperd.github.io/nextjs-paper/)
 ![](nextjs-paper-mobile.png)
 
 ## Feature
-- GFM supprots with tables using [remarkjs/remark-gfm](https://github.com/remarkjs/remark-gfm)
-- Katex inline math using [remarkjs/remark-math](https://github.com/remarkjs/remark-math/tree/main/packages/remark-math) and [remarkjs/remark-katex](https://github.com/remarkjs/remark-math/tree/main/packages/rehype-katex) 
+- GFM supports with tables using [remarkjs/remark-gfm](https://github.com/remarkjs/remark-gfm)
+- Katex inline math using [remarkjs/remark-math](https://github.com/remarkjs/remark-math/tree/main/packages/remark-math) and [remarkjs/rehype-katex](https://github.com/remarkjs/remark-math/tree/main/packages/rehype-katex) 
 - Syntax highlighting using [react-syntax-highlighter](https://github.com/react-syntax-highlighter/react-syntax-highlighter) 
 - Inner HTML using [rehypejs/rehype-raw](https://github.com/rehypejs/rehype-raw) 
 - Disqus comments using [disqus/disqus-react](https://github.com/disqus/disqus-react) 

@@ -9,9 +9,9 @@ It is included in [golangci-lint](https://golangci-lint.run/) since v1.62.0.
 
 ## Motivation
 From [Go Wiki: Go Code Review Comments - The Go Programming Language](https://go.dev/wiki/CodeReviewComments#receiver-type)
-> Don’t mix receiver types. Choose either pointers or struct types for all available method
+> Don’t mix receiver types. Choose either pointers or struct types for all available methods.
 
-Following code from [Dave Chenney](https://dave.cheney.net/2015/11/18/wednesday-pop-quiz-spot-the-race) causes data race. Could you find it?
+Following code from [Dave Cheney](https://dave.cheney.net/2015/11/18/wednesday-pop-quiz-spot-the-race) causes data race. Could you find it?
 This linter does it for you.
 
 ```go
