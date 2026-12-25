@@ -1,6 +1,5 @@
 import { defineConfig } from "astro/config";
 import { satteri } from "@astrojs/markdown-satteri";
-import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 
@@ -17,7 +16,7 @@ export default defineConfig({
     "/blog/how-to-clean-up-database-tables-after-each-integration-test/":
       "/blog/stop-using-transactional-in-spring-boot-tests/",
   },
-  integrations: [mdx(), sitemap()],
+  integrations: [sitemap()],
   prefetch: true,
   markdown: {
     processor: satteri({ mdastPlugins: [bodyImages] }),

@@ -19,7 +19,7 @@ const blog = defineCollection({
 });
 
 const work = defineCollection({
-  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/work" }),
+  loader: glob({ pattern: "**/*.md", base: "./src/content/work" }),
   schema: z.strictObject({
     company: z.string(),
     role: z.string(),
@@ -45,7 +45,7 @@ const projects = defineCollection({
 // no page or image of a draft can reach a build. import.meta.env.DEV is not
 // enough: it is also true in a build with NODE_ENV=development.
 function draftable(base: string): Loader {
-  const loader = glob({ pattern: "**/*.{md,mdx}", base });
+  const loader = glob({ pattern: "**/*.md", base });
   return {
     ...loader,
     load: async (context) => {
