@@ -54,5 +54,5 @@ $ make run
 
 ### How to remove all comments from the code
 ```sh
-$ sed -i '' '/^\/\/go:embed/! {/^\s*\/\/.*$/d; /^\s*\/\*\*/,/\*\//d;}' *.go
+$ perl -ni -e 'next if m{^\s*//(?!go:)}; s{\s+//(?!go:).*}{}; print' *.go
 ```
