@@ -53,6 +53,8 @@
   })(document, window.posthog || []);
   window.posthog.init("phc_HtGkBKrRSfhA581s4F0350EPb2Tc7jbRpmVTDdBJ2pa", {
     api_host: "https://us.i.posthog.com",
+    disable_surveys: true,
+    disable_session_recording: true,
     person_profiles: "identified_only", // or 'always' to create profiles for anonymous users as well
   });
 </script>

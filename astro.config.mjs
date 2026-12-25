@@ -12,6 +12,7 @@ export default defineConfig({
       themes: { light: "github-light-default", dark: "github-dark-default" },
     },
   },
+  image: { layout: "constrained" },
   vite: {
     plugins: [tailwindcss()],
   },
