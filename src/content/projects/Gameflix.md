@@ -6,8 +6,9 @@ repoURL: https://github.com/OPGG-HACKTHON/gameflix
 date: Jul 30, 2023
 ---
 
-# [Gameflix](https://www.gameflix.link/)
 Gameflix backend Service using Spring Boot with Kotlin
+
+The live service is no longer running. The source code, container image, and API documents are still available.
 
 ## Description
 
@@ -29,14 +30,6 @@ Gameflix backend Service using Spring Boot with Kotlin
     - [Frontend Stroybook](https://opgg-hackthon.github.io/gameflix-frontend/)
 
 ## Getting Started
-
-### From live server
-
-``` shell
-$ curl --location --request GET 'https://www.gameflix-backend.com/games?page=0&size=10'
-```
-
-- Live server with UI is [here](https://www.gameflix.link/)
 
 ### From source code
 
