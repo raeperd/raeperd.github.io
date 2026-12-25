@@ -26,7 +26,7 @@ body {
   @apply font-sans antialiased;
   @apply flex flex-col;
   @apply bg-stone-100 dark:bg-zinc-900;
-  @apply text-black/50 dark:text-white/75;
+  @apply text-black/56 dark:text-white/75;
 }
 
 header {
