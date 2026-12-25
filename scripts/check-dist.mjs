@@ -4,7 +4,6 @@ import { join, relative } from "node:path";
 
 const SITE = "https://raeperd.github.io";
 const OTHER_PAGES_SITE = /^\/nextjs-paper(\/|$)/; // Deployed from its own repository
-const KNOWN_MISSING_IMAGE = "/nano.png"; // Default og:image; delete this exception once Head.astro has a real image
 
 const dist = process.argv[2] ?? "dist";
 // Look names up in a set because GitHub Pages is case-sensitive and macOS is not
@@ -16,7 +15,6 @@ const files = new Set(
 const pages = new Map([...files].filter((file) => file.endsWith(".html")).map((file) => [file, parseTags(file)]));
 const errors = new Set();
 let checked = 0;
-let ignored = 0;
 
 for (const [page, tags] of pages) {
   const base = page.replace(/index\.html$/, "");
@@ -25,10 +23,7 @@ for (const [page, tags] of pages) {
     for (const ref of [tag.href, tag.src, tag.poster, ...srcset]) {
       if (ref !== undefined) check(page, ref, base);
     }
-    if (/^(og|twitter):(image|url)$/.test(tag.property ?? tag.name)) {
-      if (tag.content === SITE + KNOWN_MISSING_IMAGE && !files.has(KNOWN_MISSING_IMAGE.slice(1))) ignored++;
-      else check(page, tag.content, base);
-    }
+    if (/^(og|twitter):(image|url)$/.test(tag.property ?? tag.name)) check(page, tag.content, base);
   }
 }
 
@@ -42,7 +37,6 @@ for (const sitemap of checkAll("sitemap-index.xml", /<loc>([^<]+)/g)) {
 checkAll("robots.txt", /^Sitemap:\s*(\S+)/gm);
 
 for (const error of errors) console.error(error);
-if (ignored > 0) console.warn(`Ignored ${ignored} known references to ${KNOWN_MISSING_IMAGE}`);
 console.log(`Checked ${checked} internal references on ${pages.size} pages: ${errors.size} errors`);
 process.exitCode = errors.size > 0 ? 1 : 0;
 
