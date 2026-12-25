@@ -5,19 +5,24 @@ import Container from "@components/Container.astro";
 import FormattedDate from "@components/FormattedDate.astro";
 import { readingTime } from "@lib/utils";
 import BackToPrev from "@components/BackToPrev.astro";
+import ArrowCard from "@components/ArrowCard.astro";
 
 export async function getStaticPaths() {
   const posts = (await getCollection("blog"))
     .filter((post) => !post.data.draft)
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-  return posts.map((post) => ({
+  return posts.map((post, i) => ({
     params: { slug: post.id },
-    props: post,
+    props: { post, previous: posts[i + 1], next: posts[i - 1] },
   }));
 }
-type Props = CollectionEntry<"blog">;
+type Props = {
+  post: CollectionEntry<"blog">;
+  previous?: CollectionEntry<"blog">;
+  next?: CollectionEntry<"blog">;
+};
 
-const post = Astro.props;
+const { post, previous, next } = Astro.props;
 const { Content } = await render(post);
 ---
 
@@ -47,5 +52,23 @@ const { Content } = await render(post);
     <article class="animate">
       <Content />
     </article>
+    <nav aria-label="More posts" class="animate mt-16 space-y-6">
+      {
+        previous && (
+          <div class="space-y-2">
+            <div class="text-sm">Previous post</div>
+            <ArrowCard entry={previous} />
+          </div>
+        )
+      }
+      {
+        next && (
+          <div class="space-y-2">
+            <div class="text-sm">Next post</div>
+            <ArrowCard entry={next} />
+          </div>
+        )
+      }
+    </nav>
   </Container>
 </PageLayout>
