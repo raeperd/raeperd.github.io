@@ -10,6 +10,7 @@
 
 html {
   overflow-y: scroll;
+  scroll-padding-top: 5em; /* em: Safari ignores enlarged text for rem here */
   color-scheme: light;
 }
 
@@ -47,7 +48,7 @@ article {
   @apply max-w-full prose dark:prose-invert prose-img:mx-auto prose-img:my-auto;
   @apply prose-headings:font-semibold prose-p:font-serif;
   @apply prose-headings:text-black prose-headings:dark:text-white;
-  @apply prose-headings:scroll-mt-28;
+  @apply prose-headings:scroll-mt-8;
   @apply prose-code:wrap-anywhere prose-code:before:content-none prose-code:after:content-none;
   @apply prose-pre:border prose-pre:border-black/15 prose-pre:dark:border-white/20;
 }
