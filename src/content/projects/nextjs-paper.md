@@ -39,7 +39,8 @@ You can check out my commits if you interested
 ## Install
 
 ```shell
-npm run server
+npm install
+npm run dev
 ```
 
 You can also serve this page with static htmls after build (which is recommended)

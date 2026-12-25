@@ -38,11 +38,12 @@ $ git clone https://github.com/OPGG-HACKTHON/gameflix.git
 ```
 
 ```shell
-$ gradelw bootRun
+$ cd gameflix
+$ ./gradlew bootRun
 ```
 
 ```shell
-$ curl --location --request GET 'http://localhost:8080'
+$ curl --location --request GET 'http://localhost:8080/actuator/health'
 ```
 
 ### From docker
@@ -56,7 +57,7 @@ $ docker run --rm -p 8080:8080 ghcr.io/opgg-hackthon/gameflix:main
 ```
 
 ```shell
-$ curl --location --request GET 'http://localhost:8080'
+$ curl --location --request GET 'http://localhost:8080/actuator/health'
 ```
 
 ## Overview
