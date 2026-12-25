@@ -1,7 +1,14 @@
 @import "tailwindcss";
 
 @plugin "@tailwindcss/typography";
-@custom-variant dark (&:where(.dark, .dark *));
+/* Screen only, so pages always print with the light theme. */
+@custom-variant dark {
+  @media screen {
+    &:where(.dark, .dark *) {
+      @slot;
+    }
+  }
+}
 
 @theme {
   --font-sans: "Inter", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
@@ -49,11 +56,11 @@
 
 html {
   overflow-y: scroll;
+  scroll-padding-top: 5em; /* em: Safari ignores enlarged text for rem here */
   color-scheme: light;
-}
-
-html.dark {
-  color-scheme: dark;
+  @variant dark {
+    color-scheme: dark;
+  }
 }
 
 html,
@@ -83,18 +90,21 @@ footer {
 }
 
 article {
+  @apply wrap-break-word;
   @apply max-w-full prose dark:prose-invert prose-img:mx-auto prose-img:my-auto;
   @apply prose-headings:font-semibold prose-p:font-serif;
   @apply prose-headings:text-black prose-headings:dark:text-white;
-  @apply prose-headings:scroll-mt-28;
+  @apply prose-headings:scroll-mt-8;
   @apply prose-code:wrap-anywhere prose-code:before:content-none prose-code:after:content-none;
   @apply prose-pre:border prose-pre:border-black/15 prose-pre:dark:border-white/20;
 }
 
-.dark .astro-code,
-.dark .astro-code span {
-  color: var(--shiki-dark) !important;
-  background-color: var(--shiki-dark-bg) !important;
+.astro-code,
+.astro-code span {
+  @variant dark {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+  }
 }
 
 @layer utilities {
@@ -123,4 +133,16 @@ article {
 
 html:not(.scrolled) #back-to-top {
   @apply invisible;
+}
+
+@media print {
+  header {
+    @apply static;
+  }
+  main {
+    @apply pt-8;
+  }
+  article pre {
+    @apply whitespace-pre-wrap;
+  }
 }
