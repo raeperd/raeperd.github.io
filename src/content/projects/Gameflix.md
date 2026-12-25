@@ -73,20 +73,21 @@ $ curl --location --request GET 'http://localhost:8080/actuator/health'
 ### Diagrams
 
 - You can open full diagram file in [gameflix.drawio](https://github.com/OPGG-HACKTHON/gameflix/blob/main/doc/gameflix.drawio) using draw.io
+- Select a diagram below to open it at full size
 
 #### Domain - User
 
-![Class diagram of the user domain: UserStoreService uses UserGameService, both use User, and all three depend on types in the game domain](Gameflix-domain-user.png)
+[![Class diagram of the user domain: UserStoreService uses UserGameService, both use User, and all three depend on types in the game domain](Gameflix-domain-user.png)](https://raw.githubusercontent.com/OPGG-HACKTHON/gameflix/main/doc/domain.user.png)
 
 - User is Google OpenID Connected User
 
 #### Domain - Game
 
-![Class diagram of the game domain: IGDBGameRepository implements GameRepository, and the Blizzard, Epic Games, and Steam services extend GameStoreService](Gameflix-domain-game.png)
+[![Class diagram of the game domain: IGDBGameRepository implements GameRepository, and the Blizzard, Epic Games, and Steam services extend GameStoreService](Gameflix-domain-game.png)](https://raw.githubusercontent.com/OPGG-HACKTHON/gameflix/main/doc/domain.game.png)
 
 ### Infrastructure - IGDB
 
-![Class diagram of the IGDB integration: IGDBGameRepository implements GameRepository and calls IGDBClient, which IGDBWebClient implements](Gameflix-infra-igdb.png)
+[![Class diagram of the IGDB integration: IGDBGameRepository implements GameRepository and calls IGDBClient, which IGDBWebClient implements](Gameflix-infra-igdb.png)](https://raw.githubusercontent.com/OPGG-HACKTHON/gameflix/main/doc/gameflix-infrastructure.igdb.png)
 
 ## What can be done more
 
