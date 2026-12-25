@@ -175,6 +175,11 @@ const jsonLd = datePublished
         ? "auto"
         : "smooth",
     });
+    // The button hides at the top, which would leave the next Tab at the footer.
+    // Focus the header, not its first link: a held Enter would follow the link.
+    const header = document.querySelector("header");
+    header.tabIndex = -1;
+    header.focus({ preventScroll: true });
   }
 
   function toggleTheme(dark) {
