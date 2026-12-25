@@ -26,7 +26,7 @@ body {
   @apply font-sans antialiased;
   @apply flex flex-col;
   @apply bg-stone-100 dark:bg-zinc-900;
-  @apply text-black/50 dark:text-white/75;
+  @apply text-black/56 dark:text-white/75;
 }
 
 header {
@@ -47,6 +47,15 @@ article {
   @apply max-w-full prose dark:prose-invert prose-img:mx-auto prose-img:my-auto;
   @apply prose-headings:font-semibold prose-p:font-serif;
   @apply prose-headings:text-black prose-headings:dark:text-white;
+  @apply prose-headings:scroll-mt-28;
+  @apply prose-code:wrap-anywhere prose-code:before:content-none prose-code:after:content-none;
+  @apply prose-pre:border prose-pre:border-black/15 prose-pre:dark:border-white/20;
+}
+
+.dark .astro-code,
+.dark .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
 }
 
 @layer utilities {

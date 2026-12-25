@@ -7,20 +7,20 @@ date: Jan 13, 2022
 ---
 
 <div align="center">
-<h1>NextJS-Paper <sup><sup><sub>5.1</sub></sup></sup></h1>
+<h2>NextJS-Paper <sup><sup><sub>5.1</sub></sup></sup></h2>
 
 A simple, clean, flexible NextJS templates inspired by [nanxiaobei/hugo-paper](https://github.com/nanxiaobei/hugo-paper#readme)  
 Check out demo in [github page](https://raeperd.github.io/nextjs-paper/)
 </div>
 
 
-# Overview
+## Overview
 
 ![](nextjs-paper-light-desktop.png)
 ![](nextjs-paper-desktop-dark.png)
 ![](nextjs-paper-mobile.png)
 
-# Feature
+## Feature
 - GFM supprots with tables using [remarkjs/remark-gfm](https://github.com/remarkjs/remark-gfm)
 - Katex inline math using [remarkjs/remark-math](https://github.com/remarkjs/remark-math/tree/main/packages/remark-math) and [remarkjs/remark-katex](https://github.com/remarkjs/remark-math/tree/main/packages/rehype-katex) 
 - Syntax highlighting using [react-syntax-highlighter](https://github.com/react-syntax-highlighter/react-syntax-highlighter) 
@@ -36,7 +36,7 @@ You can check out my commits if you interested
 - [#17 Implements disqus comment feature · raeperd/nextjs-paper@31cc756](https://github.com/raeperd/nextjs-paper/commit/31cc756942136a58804bc2e3b995d8530c9837f5)
 - [#2 Implements DarkMode toggle · raeperd/nextjs-paper@d42fa05](https://github.com/raeperd/nextjs-paper/commit/d42fa057f1ad28a6f43fde2a2ff489bd399d48e0)
 
-# Install
+## Install
 
 ```shell
 npm run server
@@ -50,9 +50,9 @@ npm run build && npm run export
 
 
 
-# Configurations
+## Configurations
 
-## `.env` file
+### `.env` file
 
 ```shell
 # [OPTIONAL] SITE_NAME value. default is 'Paper'
@@ -71,7 +71,7 @@ SERVER_URL=https://raeperd.github.io/nextjs-paper
 AUTHOR=raeperd
 ```
 
-## `next.config.js`
+### `next.config.js`
 
 ```javascript
 
@@ -99,12 +99,12 @@ module.exports = {
 
 - If you want to deploy in github-page (like this repo does), `assetPrefix` and `basePath` must be configured as above 
 
-# Notes
+## Notes
 
 - 🙅🏻 Multilingual is not supported  
 - ⚙️ Build time may increase, as you want to have many markdown files 
 
-# Thanks to
+## Thanks to
 
 * [nanxiaobei/hugo-paper: 🪴 A simple, clean, flexible Hugo theme](https://github.com/nanxiaobei/hugo-paper)
 * [remarkjs/remark-gfm: remark plugin to support GFM (autolink literals, footnotes, strikethrough, tables, tasklists)](https://github.com/remarkjs/remark-gfm)
