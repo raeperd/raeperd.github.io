@@ -13,15 +13,14 @@ import BackToTop from "@components/BackToTop.astro";
     </div>
     <div class="flex justify-between items-center">
       <div>
-        &copy; {new Date().getFullYear()} {`|`}
-        {SITE.NAME}
+        &copy; {new Date().getFullYear()} | {SITE.NAME}
       </div>
       <div class="flex flex-wrap gap-1 items-center">
         <button
           id="light-theme-button"
           aria-label="Light theme"
           aria-pressed="false"
-          class="group size-8 flex items-center justify-center rounded-full"
+          class="group size-8 flex items-center justify-center rounded-full aria-pressed:border"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -50,7 +49,7 @@ import BackToTop from "@components/BackToTop.astro";
           id="dark-theme-button"
           aria-label="Dark theme"
           aria-pressed="false"
-          class="group size-8 flex items-center justify-center rounded-full"
+          class="group size-8 flex items-center justify-center rounded-full aria-pressed:border"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -70,8 +69,8 @@ import BackToTop from "@components/BackToTop.astro";
         <button
           id="system-theme-button"
           aria-label="System theme"
-          aria-pressed="true"
-          class="group size-8 flex items-center justify-center rounded-full"
+          aria-pressed="false"
+          class="group size-8 flex items-center justify-center rounded-full aria-pressed:border"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"

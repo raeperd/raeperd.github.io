@@ -61,22 +61,33 @@ class JpaDatabaseCleanerExtension : AfterEachCallback {
 
         val applicationContext = SpringExtension.getApplicationContext(context)
 
-        if (!this::tableNames.isInitialized) {
-            tableNames = applicationContext
-                .getBean(EntityManager::class.java)
-                .metamodel
-                .managedTypes
-                .mapNotNull { it.javaType.kotlin.findAnnotation<Table>() }
-                .map { it.name }
-        }
-
         applicationContext.getBean(DataSource::class.java).connection.use { connection ->
+            if (!this::tableNames.isInitialized) {
+                tableNames = loadTableNames(connection)
+            }
+
             connection.prepareStatement("SET REFERENTIAL_INTEGRITY FALSE").executeUpdate()
             tableNames.forEach { tableName ->
-                connection.prepareStatement("TRUNCATE TABLE $tableName").executeUpdate()
+                connection.prepareStatement("TRUNCATE TABLE \"$tableName\"").executeUpdate()
             }
             connection.prepareStatement("SET REFERENTIAL_INTEGRITY TRUE").executeUpdate()
         }
+    }
+
+    private fun loadTableNames(connection: Connection): List<String> {
+        val resultSet = connection.metaData.getTables(
+            connection.catalog,
+            connection.schema,
+            null,
+            arrayOf("TABLE"),
+        )
+
+        val names = mutableListOf<String>()
+        while (resultSet.next()) {
+            names += resultSet.getString("TABLE_NAME")
+        }
+
+        return names
     }
 }
 ```
