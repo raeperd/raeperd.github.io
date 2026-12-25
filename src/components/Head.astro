@@ -24,9 +24,8 @@ const { title, description, publishedAt } = Astro.props;
 const pagePath = Astro.url.pathname.replace(/^\/|\/$/g, "") || "index";
 const image = new URL(`/og/${pagePath}.png`, Astro.site).href;
 
-// Frontmatter dates carry no time, so emit the written day, not a UTC instant
-// that shifts with the build machine's time zone. "sv" formats as YYYY-MM-DD.
-const datePublished = publishedAt?.toLocaleDateString("sv");
+// Frontmatter dates carry no time, so emit only the day
+const datePublished = publishedAt?.toISOString().slice(0, 10);
 
 const jsonLd = datePublished
   ? {
