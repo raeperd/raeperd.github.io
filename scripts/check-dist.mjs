@@ -13,6 +13,7 @@ const files = new Set(
     .map((entry) => relative(dist, join(entry.parentPath, entry.name))),
 );
 const pages = new Map([...files].filter((file) => file.endsWith(".html")).map((file) => [file, parseTags(file)]));
+const redirects = new Set(); // Pages Astro writes for `redirects` in astro.config.mjs
 const errors = new Set();
 let checked = 0;
 
@@ -24,11 +25,16 @@ for (const [page, tags] of pages) {
       if (ref !== undefined) check(page, ref, base);
     }
     if (/^(og|twitter):(image|url)$/.test(tag.property ?? tag.name)) check(page, tag.content, base);
+    if (tag["http-equiv"] === "refresh") {
+      redirects.add(page);
+      check(page, tag.content.replace(/^\d+;url=/, ""), base);
+    }
   }
 }
 
 const feed = checkAll("rss.xml", /<link>([^<]+)/g);
 for (const page of pages.keys()) {
+  if (redirects.has(page)) continue;
   if (/^(blog|projects)\/.+\/index\.html$/.test(page) && !feed.includes(page)) errors.add(`rss.xml: no item for ${page}`);
 }
 for (const sitemap of checkAll("sitemap-index.xml", /<loc>([^<]+)/g)) {
