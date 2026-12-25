@@ -41,7 +41,7 @@ const [inter, lora] = await Promise.all(
 
 export const GET: APIRoute<
   InferGetStaticPropsType<typeof getStaticPaths>
-> = async ({ props: { title, description } }) => {
+> = async ({ params: { page }, props: { title, description } }) => {
   const svg = await satori(
     {
       type: "div",
@@ -97,6 +97,10 @@ export const GET: APIRoute<
         { name: "Inter", weight: 600, data: inter },
         { name: "Lora", weight: 400, data: lora },
       ],
+      // Called for text the fonts above cannot draw, which renders as empty boxes
+      loadAdditionalAsset: async (_language, text) => {
+        throw new Error(`Share card /og/${page}.png has no font for "${text}"`);
+      },
     },
   );
   const png = await sharp(Buffer.from(svg)).png({ palette: true }).toBuffer();
