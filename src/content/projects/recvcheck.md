@@ -1,12 +1,13 @@
 ---
 title: recvcheck
-description: Golang linter for check receiver type in method
+description: Golang linter for check receiver type in method, included in golangci-lint
 date: Sep 18 2024
 repoURL: https://github.com/raeperd/recvcheck
 ---
-Golang linter for check receiver type in method 
+Golang linter for check receiver type in method.
+It is included in [golangci-lint](https://golangci-lint.run/) since v1.62.0.
 
-## Motivtation
+## Motivation
 From [Go Wiki: Go Code Review Comments - The Go Programming Language](https://go.dev/wiki/CodeReviewComments#receiver-type)
 > Don’t mix receiver types. Choose either pointers or struct types for all available method
 

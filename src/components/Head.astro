@@ -137,54 +137,26 @@ const jsonLd = datePublished
 </script>
 
 <script is:inline>
+  let theme = "system";
+  const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+
   function init() {
-    preloadTheme();
+    applyTheme();
     onScroll();
-    animate();
 
     const backToTop = document.getElementById("back-to-top");
     backToTop?.addEventListener("click", (event) => scrollToTop(event));
 
-    const backToPrev = document.getElementById("back-to-prev");
-    backToPrev?.addEventListener("click", () => window.history.back());
-
     const lightThemeButton = document.getElementById("light-theme-button");
-    lightThemeButton?.addEventListener("click", () => {
-      localStorage.setItem("theme", "light");
-      toggleTheme(false);
-    });
+    lightThemeButton?.addEventListener("click", () => chooseTheme("light"));
 
     const darkThemeButton = document.getElementById("dark-theme-button");
-    darkThemeButton?.addEventListener("click", () => {
-      localStorage.setItem("theme", "dark");
-      toggleTheme(true);
-    });
+    darkThemeButton?.addEventListener("click", () => chooseTheme("dark"));
 
     const systemThemeButton = document.getElementById("system-theme-button");
-    systemThemeButton?.addEventListener("click", () => {
-      localStorage.setItem("theme", "system");
-      toggleTheme(window.matchMedia("(prefers-color-scheme: dark)").matches);
-    });
-
-    window
-      .matchMedia("(prefers-color-scheme: dark)")
-      .addEventListener("change", (event) => {
-        if (localStorage.theme === "system") {
-          toggleTheme(event.matches);
-        }
-      });
+    systemThemeButton?.addEventListener("click", () => chooseTheme("system"));
 
     document.addEventListener("scroll", onScroll);
-  }
-
-  function animate() {
-    const animateElements = document.querySelectorAll(".animate");
-
-    animateElements.forEach((element, index) => {
-      setTimeout(() => {
-        element.classList.add("show");
-      }, index * 150);
-    });
   }
 
   function onScroll() {
@@ -199,7 +171,9 @@ const jsonLd = datePublished
     event.preventDefault();
     window.scrollTo({
       top: 0,
-      behavior: "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
     });
   }
 
@@ -231,17 +205,34 @@ const jsonLd = datePublished
     document.head.removeChild(css);
   }
 
-  function preloadTheme() {
-    const userTheme = localStorage.theme;
+  function chooseTheme(value) {
+    theme = value;
+    try {
+      localStorage.setItem("theme", value);
+    } catch {
+      // Storage is blocked: keep the choice until the next full page load.
+    }
+    applyTheme();
+  }
 
-    if (userTheme === "light" || userTheme === "dark") {
-      toggleTheme(userTheme === "dark");
-    } else {
-      toggleTheme(window.matchMedia("(prefers-color-scheme: dark)").matches);
+  function applyTheme() {
+    try {
+      theme = localStorage.getItem("theme") ?? "system";
+    } catch {
+      // Storage is blocked: use the choice held in memory.
+    }
+
+    toggleTheme(theme === "dark" || (theme !== "light" && systemDark.matches));
+
+    for (const name of ["light", "dark", "system"]) {
+      document
+        .getElementById(`${name}-theme-button`)
+        ?.setAttribute("aria-pressed", String(name === theme));
     }
   }
 
   document.addEventListener("DOMContentLoaded", () => init());
   document.addEventListener("astro:after-swap", () => init());
-  preloadTheme();
+  systemDark.addEventListener("change", () => applyTheme());
+  applyTheme();
 </script>
