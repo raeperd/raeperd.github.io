@@ -1,4 +1,4 @@
-// Checks the built site's internal references without network access.
+// Checks the built site's internal references and image alt text without network access.
 import { readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 
@@ -24,6 +24,7 @@ for (const [page, tags] of pages) {
       if (ref !== undefined) check(page, ref, base);
     }
     if (/^(og|twitter):(image|url)$/.test(tag.property ?? tag.name)) check(page, tag.content, base);
+    if (tag.tagName === "img" && !tag.alt?.trim()) errors.add(`${page}: no alt text for ${tag.src}`);
   }
 }
 
@@ -42,13 +43,14 @@ process.exitCode = errors.size > 0 ? 1 : 0;
 
 function parseTags(file) {
   const html = readFileSync(join(dist, file), "utf8").replace(/<!--.*?-->|(?<=<(script|style)\b[^>]*>).*?(?=<\/\1>)/gs, "");
-  return [...html.matchAll(/<[a-z][\w-]*((?:"[^"]*"|'[^']*'|[^"'>])*)>/gi)].map(([, attributes]) =>
-    Object.fromEntries(
-      [...attributes.matchAll(/([^\s=]+)=(?:"([^"]*)"|'([^']*)'|([^\s"']+))/g)].map(([, name, ...values]) => [
+  return [...html.matchAll(/<([a-z][\w-]*)((?:"[^"]*"|'[^']*'|[^"'>])*)>/gi)].map(([, tagName, attributes]) =>
+    Object.fromEntries([
+      ["tagName", tagName.toLowerCase()],
+      ...[...attributes.matchAll(/([^\s=]+)=(?:"([^"]*)"|'([^']*)'|([^\s"']+))/g)].map(([, name, ...values]) => [
         name,
         values.find((value) => value !== undefined).replace(/&(amp|#38|#x26);/gi, "&"),
       ]),
-    ),
+    ]),
   );
 }
 

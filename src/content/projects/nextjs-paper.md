@@ -16,13 +16,13 @@ Check out demo in [github page](https://raeperd.github.io/nextjs-paper/)
 
 ## Overview
 
-![](nextjs-paper-light-desktop.png)
-![](nextjs-paper-desktop-dark.png)
-![](nextjs-paper-mobile.png)
+![nextjs-paper post list on desktop in light mode](nextjs-paper-light-desktop.png)
+![nextjs-paper post list on desktop in dark mode](nextjs-paper-desktop-dark.png)
+![nextjs-paper post list on mobile in light and dark mode](nextjs-paper-mobile.png)
 
 ## Feature
-- GFM supprots with tables using [remarkjs/remark-gfm](https://github.com/remarkjs/remark-gfm)
-- Katex inline math using [remarkjs/remark-math](https://github.com/remarkjs/remark-math/tree/main/packages/remark-math) and [remarkjs/remark-katex](https://github.com/remarkjs/remark-math/tree/main/packages/rehype-katex) 
+- GFM supports with tables using [remarkjs/remark-gfm](https://github.com/remarkjs/remark-gfm)
+- Katex inline math using [remarkjs/remark-math](https://github.com/remarkjs/remark-math/tree/main/packages/remark-math) and [remarkjs/rehype-katex](https://github.com/remarkjs/remark-math/tree/main/packages/rehype-katex) 
 - Syntax highlighting using [react-syntax-highlighter](https://github.com/react-syntax-highlighter/react-syntax-highlighter) 
 - Inner HTML using [rehypejs/rehype-raw](https://github.com/rehypejs/rehype-raw) 
 - Disqus comments using [disqus/disqus-react](https://github.com/disqus/disqus-react) 
@@ -39,7 +39,8 @@ You can check out my commits if you interested
 ## Install
 
 ```shell
-npm run server
+npm install
+npm run dev
 ```
 
 You can also serve this page with static htmls after build (which is recommended)
